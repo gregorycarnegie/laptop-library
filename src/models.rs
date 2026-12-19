@@ -1,6 +1,6 @@
 //! Row types decoded from SQLite query results.
 
-use rusqlite::types::{ToSql, ToSqlOutput};
+use rusqlite::types::{Assign, ToSql};
 use serde::Deserialize;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, Deserialize)]
@@ -75,8 +75,8 @@ impl ServiceStatus {
 }
 
 impl ToSql for ServiceStatus {
-    fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-        Ok(self.as_str().into())
+    fn to_sql(&self, a: Assign) -> rusqlite::Result<()> {
+        self.as_str().to_sql(a)
     }
 }
 

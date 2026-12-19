@@ -4,9 +4,12 @@ Notable changes to Laptop Library are recorded here.
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-19
+
 ### Added
 
 - README status badges, an app link and a contribution guide.
+- A favicon, and the Laptop Library name shown in the app.
 
 ### Changed
 
@@ -19,6 +22,7 @@ Notable changes to Laptop Library are recorded here.
 - Expanded the project description and setup documentation.
 - Updated application and test dependencies, including Leptos, rusqlite,
   wasm-bindgen, fake, mockall and rstest.
+- Rust 1.99 or newer is now required.
 
 Earlier development history is available in the
 [commit log](https://github.com/gregorycarnegie/laptop-library/commits/main/).

@@ -4,7 +4,7 @@ Bug reports, documentation improvements and pull requests are welcome.
 
 ## Run locally
 
-Install Rust 1.88 or newer, a C/C++ compiler for native SQLite builds, and
+Install Rust 1.99 or newer, a C/C++ compiler for native SQLite builds, and
 LLVM/Clang on `PATH` for WebAssembly builds (see [setup](README.md#development)), then:
 
 ```sh

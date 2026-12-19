@@ -134,7 +134,7 @@ clipboard, downloads and notifications all go through `web-sys`/`wasm-bindgen`.
 
 ## Development
 
-Install Rust 1.88 or newer and LLVM/Clang (needed to compile SQLite for WebAssembly).
+Install Rust 1.99 or newer and LLVM/Clang (needed to compile SQLite for WebAssembly).
 Make sure `clang` is on `PATH`; on Windows, the usual LLVM install directory is
 `C:\Program Files\LLVM\bin`. Then run:
 

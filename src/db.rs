@@ -106,7 +106,11 @@ fn with_conn<T>(f: impl FnOnce(&Connection) -> Result<T, String>) -> Result<T, S
 
 /// The whole database as bytes, in SQLite's file format.
 pub fn serialize() -> Result<Vec<u8>, String> {
-    with_conn(|c| c.serialize(MAIN_DB).map(|data| data.to_vec()).map_err(|e| e.to_string()))
+    // rusqlite 0.44's serialize needs `&mut Connection`.
+    CONN.with_borrow_mut(|c| match c {
+        Some(conn) => conn.serialize(MAIN_DB).map(|data| data.to_vec()).map_err(|e| e.to_string()),
+        None => Err("The database isn't open yet.".into()),
+    })
 }
 
 // ---------------------------------------------------------------- values
@@ -124,7 +128,7 @@ fn to_json(v: ValueRef<'_>) -> Value {
 pub fn rows(sql: &str, args: impl Params) -> Result<Vec<Value>, String> {
     with_conn(|c| {
         let mut stmt = c.prepare_cached(sql).map_err(|e| e.to_string())?;
-        let names: Vec<String> = stmt.column_names().into_iter().map(String::from).collect();
+        let names: Vec<String> = stmt.column_names().map(String::from).collect();
         let mut out = Vec::new();
         let mut rows = stmt.query(args).map_err(|e| e.to_string())?;
         while let Some(row) = rows.next().map_err(|e| e.to_string())? {
