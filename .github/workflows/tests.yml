@@ -68,8 +68,8 @@ jobs:
           tool: cargo-fuzz
       - working-directory: fuzz
         run: |
-          cargo fuzz run csv_import -- -max_total_time=120
-          cargo fuzz run date_input -- -max_total_time=120
+          cargo fuzz run --target x86_64-unknown-linux-gnu csv_import -- -max_total_time=120
+          cargo fuzz run --target x86_64-unknown-linux-gnu date_input -- -max_total_time=120
 
   mutants:
     name: Mutation testing (core logic)
