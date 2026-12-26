@@ -4,6 +4,12 @@ Notable changes to Laptop Library are recorded here.
 
 ## Unreleased
 
+## 0.2.1 - 2026-12-26
+
+### Changed
+
+- Updated the wasm-bindgen family of dependencies (wasm-bindgen 0.2.131).
+
 ## 0.2.0 - 2026-12-19
 
 ### Added
